@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Create Account - Smart ATM Finder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body{
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a, #7c3aed);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Floating Circles Behind Card */
+        body::before{
+            content: '';
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+            top: -120px;
+            left: -120px;
+            z-index: 0;
+        }
+
+        body::after{
+            content: '';
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+            bottom: -100px;
+            right: -100px;
+            z-index: 0;
+        }
+
+        /* Main Glassmorphic Card */
+        .signup-card{
+            width: 100%;
+            max-width: 1050px;
+            background: rgba(255, 255, 255, 0.11);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.18);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Left Branding Panel */
+        .left-side{
+            flex: 1.1;
+            padding: 55px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .main-title{
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .subtitle{
+            margin-top: 15px;
+            margin-bottom: 25px;
+            color: #dbeafe;
+            font-size: 1.05rem;
+            opacity: 0.9;
+        }
+
+        /* Feature Cards */
+        .feature-card{
+            background: rgba(255, 255, 255, 0.08);
+            padding: 16px 22px;
+            border-radius: 16px;
+            margin-top: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .feature-card:hover{
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Right Interactive Form Panel */
+        .right-side{
+            flex: 0.9;
+            background: rgba(0, 0, 0, 0.15);
+            padding: 55px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-title{
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .form-sub{
+            color: #dbeafe;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        /* Custom Input Styling */
+        .form-control{
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 14px 18px;
+            color: white;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control::placeholder{
+            color: #e5e7eb;
+            opacity: 0.8;
+        }
+
+        .form-control:focus{
+            background: rgba(255, 255, 255, 0.22);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
+        }
+
+        /* Signup Button */
+        .signup-btn{
+            background: linear-gradient(90deg, #06b6d4, #3b82f6, #8b5cf6);
+            border: none;
+            border-radius: 14px;
+            padding: 15px;
+            font-weight: 600;
+            width: 100%;
+            color: white;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .signup-btn:hover{
+            transform: scale(1.015);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Bottom Redirect Section */
+        .login-section{
+            margin-top: 25px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #f3f4f6;
+        }
+
+        .login-link{
+            color: #facc15;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .login-link:hover{
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Responsive Breakpoints */
+        @media(max-width: 991px){
+            body {
+                overflow-y: auto;
+            }
+            .signup-card{
+                flex-direction: column;
+                max-width: 550px;
+            }
+            .left-side, .right-side {
+                padding: 40px;
+            }
+            .main-title {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="signup-card">
+
+    <div class="left-side">
+        <h1 class="main-title">🚀 Join Smart ATM Finder</h1>
+        <p class="subtitle">
+            Create your account and experience smarter ATM discovery with secure banking assistance.
+        </p>
+
+        <div class="feature-card">📍 Find Nearby ATMs Quickly</div>
+        <div class="feature-card">🧭 Smart Navigation Assistance</div>
+        <div class="feature-card">⚡ Fast Banking Access</div>
+        <div class="feature-card">🔒 Secure User Authentication</div>
+    </div>
+
+    <div class="right-side">
+        <h2 class="form-title">Create Account ✨</h2>
+        <p class="form-sub">Register to continue with Smart ATM Finder.</p>
+
+        <form method="POST" id="signupForm">
+            <input type="text" 
+                   name="username" 
+                   class="form-control" 
+                   placeholder="Enter Username" 
+                   required autocomplete="username">
+
+            <input type="email" 
+                   name="email" 
+                   class="form-control" 
+                   placeholder="Enter Email Address" 
+                   required autocomplete="email">
+
+            <input type="password" 
+                   name="password" 
+                   id="password"
+                   class="form-control" 
+                   placeholder="Create Password" 
+                   required autocomplete="new-password">
+
+            <input type="password" 
+                   name="confirm_password" 
+                   id="confirm_password"
+                   class="form-control" 
+                   placeholder="Confirm Password" 
+                   required autocomplete="new-password">
+
+            <button type="submit" class="btn signup-btn">
+                Create Account
+            </button>
+        </form>
+
+        <div class="login-section">
+            Already have an account? 
+            <a href="/login" class="login-link">Login Here</a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const form = document.getElementById('signupForm');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirm_password');
+
+    form.addEventListener('submit', function(event) {
+        if (password.value !== confirmPassword.value) {
+            event.preventDefault(); // Stop form submission
+            alert("Passwords do not match! Please check your input.");
+            confirmPassword.focus();
+        }
+    });
+</script>
+
+</body>
+</html>

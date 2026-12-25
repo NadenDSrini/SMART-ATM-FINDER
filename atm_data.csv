@@ -1,0 +1,61 @@
+bank,latitude,longitude,cash_available,atm,location
+SBI,17.4699,78.5578,0,SBI ATM, ECIL X Roads
+SBI,17.4803,78.5528,450000,SBI ATM, AS Rao Nagar Main Road
+SBI,17.4862,78.5659,50000,SBI ATM, Kapra Circle
+SBI,17.4763,78.557,50000,SBI ATM, Radhika Theatre Crossroads
+SBI,17.4488,78.5707,450000,SBI ATM, Mallapur Industrial Area
+SBI,17.4225,78.5335,0,SBI ATM, Tarnaka Junction
+SBI,17.4388,78.518,190000,SBI ATM, Malkajgiri Main Road
+SBI,17.4337,78.4996,110000,SBI ATM, Secunderabad Railway Station
+SBI,17.4022,78.5614,110000,SBI ATM, Uppal Cross Roads
+SBI,17.4104,78.5563,110000,SBI ATM, Habsiguda Main Road
+HDFC Bank,17.4795,78.5534,0,HDFC Bank ATM, AS Rao Nagar Main Road
+HDFC Bank,17.4854,78.5665,450000,HDFC Bank ATM, Kapra Circle
+HDFC Bank,17.4755,78.5576,50000,HDFC Bank ATM, Radhika Theatre Crossroads
+HDFC Bank,17.448,78.5713,450000,HDFC Bank ATM, Mallapur Industrial Area
+HDFC Bank,17.4811,78.5766,450000,HDFC Bank ATM, Kushaiguda Industrial Area
+HDFC Bank,17.4376,78.519,0,HDFC Bank ATM, Malkajgiri Main Road
+HDFC Bank,17.4325,78.5006,340000,HDFC Bank ATM, Secunderabad Railway Station
+HDFC Bank,17.401,78.5624,60000,HDFC Bank ATM, Uppal Cross Roads
+HDFC Bank,17.4092,78.5573,340000,HDFC Bank ATM, Habsiguda Main Road
+HDFC Bank,17.5044,78.502,250000,HDFC Bank ATM, Alwal Main Road
+ICICI Bank,17.4846,78.5671,0,ICICI Bank ATM, Kapra Circle
+ICICI Bank,17.4747,78.5582,50000,ICICI Bank ATM, Radhika Theatre Crossroads
+ICICI Bank,17.4472,78.5719,50000,ICICI Bank ATM, Mallapur Industrial Area
+ICICI Bank,17.4803,78.5772,50000,ICICI Bank ATM, Kushaiguda Industrial Area
+ICICI Bank,17.4946,78.5475,120000,ICICI Bank ATM, Sainikpuri Main Road
+ICICI Bank,17.4313,78.5016,0,ICICI Bank ATM, Secunderabad Railway Station
+ICICI Bank,17.3998,78.5634,110000,ICICI Bank ATM, Uppal Cross Roads
+ICICI Bank,17.408,78.5583,340000,ICICI Bank ATM, Habsiguda Main Road
+ICICI Bank,17.5032,78.503,340000,ICICI Bank ATM, Alwal Main Road
+ICICI Bank,17.4794,78.502,60000,ICICI Bank ATM, Trimulgherry 'X' Roads
+Axis Bank,17.4739,78.5588,0,Axis Bank ATM, Radhika Theatre Crossroads
+Axis Bank,17.4464,78.5725,310000,Axis Bank ATM, Mallapur Industrial Area
+Axis Bank,17.4795,78.5778,120000,Axis Bank ATM, Kushaiguda Industrial Area
+Axis Bank,17.4938,78.5481,450000,Axis Bank ATM, Sainikpuri Main Road
+Axis Bank,17.4576,78.5566,450000,Axis Bank ATM, Moula Ali Housing Board Colony
+Axis Bank,17.3986,78.5644,0,Axis Bank ATM, Uppal Cross Roads
+Axis Bank,17.4068,78.5593,420000,Axis Bank ATM, Habsiguda Main Road
+Axis Bank,17.502,78.504,340000,Axis Bank ATM, Alwal Main Road
+Axis Bank,17.4782,78.503,250000,Axis Bank ATM, Trimulgherry 'X' Roads
+Axis Bank,17.4174,78.586,110000,Axis Bank ATM, Boduppal Main Road
+Kotak Mahindra Bank,17.4456,78.5731,0,Kotak Mahindra Bank ATM, Mallapur Industrial Area
+Kotak Mahindra Bank,17.4787,78.5784,240000,Kotak Mahindra Bank ATM, Kushaiguda Industrial Area
+Kotak Mahindra Bank,17.493,78.5487,310000,Kotak Mahindra Bank ATM, Sainikpuri Main Road
+Kotak Mahindra Bank,17.4568,78.5572,180000,Kotak Mahindra Bank ATM, Moula Ali Housing Board Colony
+Kotak Mahindra Bank,17.4436,78.5522,50000,Kotak Mahindra Bank ATM, Nacharam Main Road
+Kotak Mahindra Bank,17.4056,78.5603,0,Kotak Mahindra Bank ATM, Habsiguda Main Road
+Kotak Mahindra Bank,17.5008,78.505,110000,Kotak Mahindra Bank ATM, Alwal Main Road
+Kotak Mahindra Bank,17.477,78.504,420000,Kotak Mahindra Bank ATM, Trimulgherry 'X' Roads
+Kotak Mahindra Bank,17.4162,78.587,250000,Kotak Mahindra Bank ATM, Boduppal Main Road
+Kotak Mahindra Bank,17.4004,78.543,190000,Kotak Mahindra Bank ATM, Ramanthapur Market
+Bank of Baroda,17.4779,78.579,0,Bank of Baroda ATM, Kushaiguda Industrial Area
+Bank of Baroda,17.4922,78.5493,180000,Bank of Baroda ATM, Sainikpuri Main Road
+Bank of Baroda,17.456,78.5578,120000,Bank of Baroda ATM, Moula Ali Housing Board Colony
+Bank of Baroda,17.4428,78.5528,120000,Bank of Baroda ATM, Nacharam Main Road
+Bank of Baroda,17.4796,78.6028,180000,Bank of Baroda ATM, Cherlapally Phase 1
+Bank of Baroda,17.4996,78.506,0,Bank of Baroda ATM, Alwal Main Road
+Bank of Baroda,17.4758,78.505,60000,Bank of Baroda ATM, Trimulgherry 'X' Roads
+Bank of Baroda,17.415,78.588,60000,Bank of Baroda ATM, Boduppal Main Road
+Bank of Baroda,17.3992,78.544,250000,Bank of Baroda ATM, Ramanthapur Market
+Bank of Baroda,17.4346,78.5263,60000,Bank of Baroda ATM, Mettuguda Metro Station

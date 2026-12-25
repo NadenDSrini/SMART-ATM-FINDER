@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: #04060f;
+        }
+        
+        #map_3d40be74f0b66b6db66e4f9ad97f6159 {
+            position: relative;
+            width: 100.0%;
+            height: 100.0%;
+            left: 0.0%;
+            top: 0.0%;
+        }
+        .leaflet-container { 
+            font-size: 1rem; 
+            background: #04060f !important;
+        }
+
+        /* High-Tech Tactical Dark Theme Map Filter */
+        .leaflet-tile-container img {
+            filter: invert(100%) hue-rotate(190deg) saturate(140%) brightness(90%) contrast(95%) !important;
+        }
+
+        /* Cyberpunk Popup Box Customization */
+        .leaflet-popup-content-wrapper {
+            background: rgba(10, 14, 28, 0.95) !important;
+            border: 1px solid #06b6d4 !important;
+            border-radius: 2px !important;
+            color: #cbd5e1 !important;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3) !important;
+        }
+        .leaflet-popup-tip {
+            background: #0a0e1c !important;
+            border-left: 1px solid #06b6d4 !important;
+            border-bottom: 1px solid #06b6d4 !important;
+        }
+        
+        /* Tooltip Theme Sync */
+        .leaflet-tooltip {
+            background-color: #070a16 !important;
+            border: 1px solid rgba(168, 85, 247, 0.4) !important;
+            color: #a855f7 !important;
+            font-family: 'JetBrains Mono', monospace !important;
+            font-weight: bold !important;
+            border-radius: 0px !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="folium-map" id="map_3d40be74f0b66b6db66e4f9ad97f6159"></div>
+</body>
+
+<script>
+    L_NO_TOUCH = false;
+    L_DISABLE_3D = false;
+
+    var map_3d40be74f0b66b6db66e4f9ad97f6159 = L.map(
+        "map_3d40be74f0b66b6db66e4f9ad97f6159",
+        {
+            center: [17.4783, 78.5656],
+            crs: L.CRS.EPSG3857,
+            zoom: 13,
+            zoomControl: true,
+            preferCanvas: false,
+        }
+    );
+
+    var tile_layer_631dc6e411884065e712a70a439653a6 = L.tileLayer(
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            "minZoom": 0,
+            "maxZoom": 19,
+            "maxNativeZoom": 19,
+            "noWrap": false,
+            "attribution": "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
+            "subdomains": "abc",
+            "detectRetina": false,
+            "tms": false,
+            "opacity": 0.85,
+        }
+    ).addTo(map_3d40be74f0b66b6db66e4f9ad97f6159);
+
+    // USER CENTER TERMINAL LOCATION
+    var marker_00df42b6c586d1a46da90b3a3c79873b = L.marker(
+        [17.4783, 78.5656]
+    ).addTo(map_3d40be74f0b66b6db66e4f9ad97f6159);
+
+    var icon_cb89dc810b49668ab2c9c28a214c9b60 = L.AwesomeMarkers.icon({
+        "markerColor": "cadetblue",
+        "iconColor": "white",
+        "icon": "user",
+        "prefix": "fa",
+        "extraClasses": "fa-rotate-0",
+    });
+    marker_00df42b6c586d1a46da90b3a3c79873b.setIcon(icon_cb89dc810b49668ab2c9c28a214c9b60);
+
+    var popup_c5b8257ca6e37e4c5d1e9589d4d1c617 = L.popup({"maxWidth": "100%"});
+    var html_c14971852161add74493a0f7067d3620 = $(`<div id="html_c14971852161add74493a0f7067d3620" style="width: 100.0%; height: 100.0%; font-family:'JetBrains Mono', monospace; color: #06b6d4;">📡 [BASE_STATION]: NSIC Technical Service Center</div>`)[0];
+    popup_c5b8257ca6e37e4c5d1e9589d4d1c617.setContent(html_c14971852161add74493a0f7067d3620);
+    marker_00df42b6c586d1a46da90b3a3c79873b.bindPopup(popup_c5b8257ca6e37e4c5d1e9589d4d1c617);
+    
+    marker_00df42b6c586d1a46da90b3a3c79873b.bindTooltip(`<div>CORE_POSITION</div>`, {"sticky": true});
+
+    // 10KM SCAN RADIAL PERIMETER
+    var circle_a182373313150131a50300f6558c240a = L.circle(
+        [17.4783, 78.5656],
+        {
+            "bubblingMouseEvents": true, 
+            "color": "#06b6d4", 
+            "dashArray": "5, 5", 
+            "fill": true, 
+            "fillColor": "#06b6d4", 
+            "fillOpacity": 0.03, 
+            "opacity": 0.6, 
+            "radius": 10000, 
+            "stroke": true, 
+            "weight": 2
+        }
+    ).addTo(map_3d40be74f0b66b6db66e4f9ad97f6159);
+
+    // ATM DATA NODE 1
+    var marker_701b4e618da3555c2dffb0d9cfcf97cd = L.marker([17.41, 78.53]).addTo(map_3d40be74f0b66b6db66e4f9ad97f6159);
+    var icon_6222314efdcb34eea7eb09bdc6deb942 = L.AwesomeMarkers.icon({"markerColor": "green", "iconColor": "white", "icon": "money-bill", "prefix": "fa"});
+    marker_701b4e618da3555c2dffb0d9cfcf97cd.setIcon(icon_6222314efdcb34eea7eb09bdc6deb942);
+    var popup_24596b6763440aec9fdff6d7b60bb252 = L.popup({"maxWidth": 250});
+    var html_097815fca2cbd86436bada3b0511713a = $(`<div style="font-family: 'JetBrains Mono', monospace; font-size:12px; color:#e2e8f0;"><b>// SBI ATM_NODE</b><br>📍 CHARMINAR<br><span style="color:#22c55e;">💰 CASH: ₹50,000</span><br>📏 DIST: 8.45 KM</div>`)[0];
+    popup_24596b6763440aec9fdff6d7b60bb252.setContent(html_097815fca2cbd86436bada3b0511713a);
+    marker_701b4e618da3555c2dffb0d9cfcf97cd.bindPopup(popup_24596b6763440aec9fdff6d7b60bb252).bindTooltip(`<div>SBI_NODE_01</div>`, {"sticky": true});
+
+    // ATM DATA NODE 2
+    var marker_9f7856243455780714f4851e999cd64d = L.marker([17.45, 78.6]).addTo(map_3d40be74f0b66b6db66e4f9ad97f6159);
+    marker_9f7856243455780714f4851e999cd64d.setIcon(L.AwesomeMarkers.icon({"markerColor": "green", "iconColor": "white", "icon": "money-bill", "prefix": "fa"}));
+    var popup_bce43786962a57c8694deaea60319cc5 = L.popup({"maxWidth": 250});
+    var html_2108967e9d1810e398d1f1f378744df6 = $(`<div style="font-family: 'JetBrains Mono', monospace; font-size:12px; color:#e2e8f0;"><b>// SBI ATM_NODE</b><br>📍 BEGUMPET<br><span style="color:#22c55e;">💰 CASH: ₹70,000</span><br>📏 DIST: 4.81 KM</div>`)[0];
+    popup_bce43786962a57c8694deaea60319cc5.setContent(html_2108967e9d1810e398d1f1f378744df6);
+    marker_9f7856243455780714f4851e999cd64d.bindPopup(popup_bce43786962a57c8694deaea60319cc5).bindTooltip(`<div>SBI_NODE_02</div>`, {"sticky": true});
+
+    // ATM DATA NODE 3 (SBI Near NSIC 1)
+    var marker_b187c68f7170f7d3c7f4a55ed0f6471e = L.marker([17.495, 78.545]).addTo(map_3d40be74f0b66b6db66e4f9ad97f6159);
+    marker_b187c68f7170f7d3c7f4a55ed0f6471e.setIcon(L.AwesomeMarkers.icon({"markerColor": "green", "iconColor": "white", "icon": "money-bill", "prefix": "fa"}));
+    var popup_1d85399aa92a3ca21a4709fe0fd292c1 = L.popup({"maxWidth": 250});
+    var html_95bbbb1c91e08b1b363b264b30204067 = $(`<div style="font-family: 'JetBrains Mono', monospace; font-size:12px; color:#e2e8f0;"><b>// SBI ATM_NODE</b><br>📍 SBI NEAR NSIC 1<br><span style="color:#22c55e;">💰 CASH: ₹55,000</span><br>📏 DIST: 2.86 KM</div>`)[0];
+    popup_1d85399aa92a3ca21a4709fe0fd292c1.setContent(html_95bbbb1c91e08b1b363b264b30204067);
+    marker_b187c68f7170f7d3c7f4a55ed0f6471e.bindPopup(popup_1d85399aa92a3ca21a4709fe0fd292c1).bindTooltip(`<div>SBI_NODE_03</div>`, {"sticky": true});
+
+    // ATM DATA NODE 4 (SBI Near NSIC 2)
+    var marker_f522c8b4648a3d6edf6ad8d0486c09b0 = L.marker([17.49, 78.525]).addTo(map_3d40be74f0b66b6db66e4f9ad97f6159);
+    marker_f522c8b4648a3d6edf6ad8d0486c09b0.setIcon(L.AwesomeMarkers.icon({"markerColor": "green", "iconColor": "white", "icon": "money-bill", "prefix": "fa"}));
+    var popup_dc7df23cc0d430bd583bfbc0cb9233a7 = L.popup({"maxWidth": 250});
+    var html_c421b34b50c073053dd70c6fc0556d77 = $(`<div style="font-family: 'JetBrains Mono', monospace; font-size:12px; color:#e2e8f0;"><b>// SBI ATM_NODE</b><br>📍 SBI NEAR NSIC 2<br><span style="color:#22c55e;">💰 CASH: ₹50,000</span><br>📏 DIST: 4.5 KM</div>`)[0];
+    popup_dc7df23cc0d430bd583bfbc0cb9233a7.setContent(html_c421b34b50c073053dd70c6fc0556d77);
+    marker_f522c8b4648a3d6edf6ad8d0486c09b0.bindPopup(popup_dc7df23cc0d430bd583bfbc0cb9233a7).bindTooltip(`<div>SBI_NODE_04</div>`, {"sticky": true});
+
+    // ATM DATA NODE 5 (SBI Near NSIC 3)
+    var marker_06a099374dca0ada6259a20a797e1b73 = L.marker([17.475, 78.56],).addTo(map_3d40be74f0b66b6db66e4f9ad97f6159);
+    marker_06a099374dca0ada6259a20a797e1b73.setIcon(L.AwesomeMarkers.icon({"markerColor": "green", "iconColor": "white", "icon": "money-bill", "prefix": "fa"}));
+    var popup_73142c352509610c155e3bab6006ea17 = L.popup({"maxWidth": 250});
+    var html_eb45ea871cef0b2523d930a27802082a = $(`<div style="font-family: 'JetBrains Mono', monospace; font-size:12px; color:#e2e8f0;"><b>// SBI ATM_NODE</b><br>📍 SBI NEAR NSIC 3<br><span style="color:#22c55e;">💰 CASH: ₹60,000</span><br>📏 DIST: 0.7 KM</div>`)[0];
+    popup_73142c352509610c155e3bab6006ea17.setContent(html_eb45ea871cef0b2523d930a27802082a);
+    marker_06a099374dca0ada6259a20a797e1b73.bindPopup(popup_73142c352509610c155e3bab6006ea17).bindTooltip(`<div>SBI_NODE_05</div>`, {"sticky": true});
+
+    // ATM DATA NODE 6 (SBI Extended 1)
+    var marker_d0a75b8149a7da2f6bbdedc866e2ac1a = L.marker([17.45, 78.57]).addTo(map_3d40be74f0b66b6db66e4f9ad97f6159);
+    marker_d0a75b8149a7da2f6bbdedc866e2ac1a.setIcon(L.AwesomeMarkers.icon({"markerColor": "green", "iconColor": "white", "icon": "money-bill", "prefix": "fa"}));
+    var popup_d39d5b05f5d68706dc8b814cfaa61a1a = L.popup({"maxWidth": 250});
+    var html_ab06ac36154c1c2a73ef126a88b5e803 = $(`<div style="font-family: 'JetBrains Mono', monospace; font-size:12px; color:#e2e8f0;"><b>// SBI ATM_NODE</b><br>📍 SBI EXTENDED 1<br><span style="color:#22c55e;">💰 CASH: ₹65,000</span><br>📏 DIST: 3.17 KM</div>`)[0];
+    popup_d39d5b05f5d68706dc8b814cfaa61a1a.setContent(html_ab06ac36154c1c2a73ef126a88b5e803);
+    marker_d0a75b8149a7da2f6bbdedc866e2ac1a.bindPopup(popup_d39d5b05f5d68706dc8b814cfaa61a1a).bindTooltip(`<div>SBI_NODE_06</div>`, {"sticky": true});
+
+</script>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login - Smart ATM Finder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body{
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff512f, #dd2476, #6a11cb);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Floating Shapes Behind Card */
+        body::before{
+            content: '';
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+            top: -120px;
+            left: -120px;
+            z-index: 0;
+        }
+
+        body::after{
+            content: '';
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+            bottom: -100px;
+            right: -100px;
+            z-index: 0;
+        }
+
+        /* Main Glassmorphic Card */
+        .login-card{
+            width: 100%;
+            max-width: 1050px;
+            background: rgba(255, 255, 255, 0.11);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Left Branding Panel */
+        .left-side{
+            flex: 1.1;
+            padding: 55px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .main-title{
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .subtitle{
+            margin-top: 15px;
+            margin-bottom: 25px;
+            color: #f3f4f6;
+            font-size: 1.05rem;
+            opacity: 0.9;
+        }
+
+        /* Feature Badges */
+        .info-card{
+            background: rgba(255, 255, 255, 0.08);
+            padding: 16px 22px;
+            border-radius: 16px;
+            margin-top: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .info-card:hover{
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Right Interactive Form Panel */
+        .right-side{
+            flex: 0.9;
+            background: rgba(0, 0, 0, 0.15);
+            padding: 55px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-title{
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .form-sub{
+            color: #e5e7eb;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        /* Custom Input Styling */
+        .form-control{
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 14px 18px;
+            color: white;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control::placeholder{
+            color: #e5e7eb;
+            opacity: 0.8;
+        }
+
+        .form-control:focus{
+            background: rgba(255, 255, 255, 0.22);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
+        }
+
+        /* Themed Checkbox */
+        .form-check-input {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .form-check-input:checked {
+            background-color: #ec4899;
+            border-color: #ec4899;
+        }
+
+        /* Action Buttons */
+        .login-btn{
+            background: linear-gradient(90deg, #06b6d4, #8b5cf6, #ec4899);
+            border: none;
+            border-radius: 14px;
+            padding: 15px;
+            font-weight: 600;
+            width: 100%;
+            color: white;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .login-btn:hover{
+            transform: scale(1.015);
+            opacity: 0.95;
+        }
+
+        /* Secondary Links */
+        .extra-links{
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .extra-links a{
+            color: #fbcfe8;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .extra-links a:hover{
+            color: white;
+            text-decoration: underline;
+        }
+
+        .signup-section{
+            margin-top: 35px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #f3f4f6;
+        }
+
+        .signup-link{
+            color: #fde68a;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .signup-link:hover{
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Responsive Breakpoints */
+        @media(max-width: 991px){
+            body {
+                overflow-y: auto;
+            }
+            .login-card{
+                flex-direction: column;
+                max-width: 550px;
+            }
+            .left-side, .right-side {
+                padding: 40px;
+            }
+            .main-title {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="left-side">
+        <h1 class="main-title">🏦 Smart ATM Finder</h1>
+        <p class="subtitle">
+            An intelligent banking companion platform designed to simplify structural ATM location discovery and route planning.
+        </p>
+
+        <div class="info-card">📍 Locate Nearby ATMs Instantly</div>
+        <div class="info-card">🧭 Smart Navigation Assistance</div>
+        <div class="info-card">🔒 Secure Banking Experience</div>
+        <div class="info-card">⚡ Fast &amp; Reliable ATM Search</div>
+    </div>
+
+    <div class="right-side">
+        <h2 class="form-title">Welcome Back 👋</h2>
+        <p class="form-sub">Login to access your personalized dashboard interface.</p>
+
+        <form method="POST">
+            <input type="email" 
+                   name="email" 
+                   class="form-control" 
+                   placeholder="Enter Email Address" 
+                   required autocomplete="email">
+
+            <input type="password" 
+                   name="password" 
+                   class="form-control" 
+                   placeholder="Enter Password" 
+                   required autocomplete="current-password">
+
+            <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="rememberMe">
+                <label class="form-check-label" for="rememberMe">
+                    Remember Me
+                </label>
+            </div>
+
+            <button type="submit" class="btn login-btn">
+                Login Securely
+            </button>
+        </form>
+
+        <div class="extra-links">
+            <a href="#">Forgot Password?</a>
+            <a href="#">Contact Support</a>
+        </div>
+
+        <div class="signup-section">
+            Don’t have an account? 
+            <a href="/signup" class="signup-link">Create Account</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
